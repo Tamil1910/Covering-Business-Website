@@ -104,7 +104,7 @@ export const products = [
     category: "Chains",
     price: 999,
     tag: "New",
-    image: "https://images.unsplash.com/photo-1599459183200-59c7687a027a?w=800",
+    image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800",
     description: "A contemporary chain that pairs beautifully with any outfit."
   }
 ];
