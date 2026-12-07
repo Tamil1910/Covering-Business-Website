@@ -1,0 +1,476 @@
+import React, { useMemo, useState } from "react";
+import {
+  Search, Menu, X, MessageCircle, ArrowRight,
+  Heart, ChevronDown
+} from "lucide-react";
+
+import { products, categories } from "./products";
+import "./App.css";
+
+// Add your real WhatsApp number with country code.
+// Example format: 919876543210
+const WHATSAPP_NUMBER = "9344089944";
+
+const money = (price) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0
+  }).format(price);
+
+function App() {
+  const [category, setCategory] = useState("All");
+  const [search, setSearch] = useState("");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [favorites, setFavorites] = useState([]);
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const matchesCategory =
+        category === "All" || product.category === category;
+
+      const matchesSearch =
+        `${product.name} ${product.category}`
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
+      return matchesCategory && matchesSearch;
+    });
+  }, [category, search]);
+
+  function orderProduct(product) {
+    if (!WHATSAPP_NUMBER) {
+      alert(
+        "WhatsApp ordering is not configured yet. Please add your business number in src/App.jsx."
+      );
+      return;
+    }
+
+    const message = [
+      "Hello Tamil Coverings!",
+      "",
+      "I am interested in this jewellery:",
+      `Product: ${product.name}`,
+      `Category: ${product.category}`,
+      `Price: ${money(product.price)}`,
+      `Product ID: TC${String(product.id).padStart(3, "0")}`,
+      "",
+      "Please share more details."
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
+  function toggleFavorite(id) {
+    setFavorites((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id]
+    );
+  }
+
+  return (
+    <div className="site">
+
+      {/* Announcement */}
+      <div className="announcement">
+        ✨ DISCOVER YOUR PERFECT STYLE AT TAMIL COVERINGS ✨
+      </div>
+
+      {/* Header */}
+      <header className="header">
+        <div className="header-inner">
+
+          <button
+            className="mobile-menu icon-button"
+            onClick={() => setMobileMenu(!mobileMenu)}
+            aria-label="Toggle navigation"
+          >
+            {mobileMenu ? <X /> : <Menu />}
+          </button>
+
+          <a href="#home" className="brand">
+            <span className="brand-name">TAMIL COVERINGS</span>
+            <span className="brand-tagline">
+              ELEGANCE IN EVERY DETAIL
+            </span>
+          </a>
+
+          <nav className={`navigation ${mobileMenu ? "open" : ""}`}>
+            <a href="#home" onClick={() => setMobileMenu(false)}>Home</a>
+            <a href="#collections" onClick={() => setMobileMenu(false)}>Collections</a>
+            <a href="#shop" onClick={() => setMobileMenu(false)}>Shop</a>
+            <a href="#about" onClick={() => setMobileMenu(false)}>About Us</a>
+            <a href="#contact" onClick={() => setMobileMenu(false)}>Contact</a>
+          </nav>
+
+          <a href="#shop" className="header-shop">
+            <span>Explore Shop</span>
+            <ArrowRight size={17} />
+          </a>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="hero" id="home">
+        <img
+          className="hero-image"
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1800"
+          alt="Elegant jewellery collection"
+        />
+
+        <div className="hero-overlay" />
+
+        <div className="hero-content">
+          <span className="eyebrow light">
+            BEAUTY • TRADITION • STYLE
+          </span>
+
+          <h1>
+            Adorn Yourself
+            <br />
+            With Elegance.
+          </h1>
+
+          <p>
+            Discover beautiful artificial jewellery that makes
+            every moment and every occasion special.
+          </p>
+
+          <a href="#shop" className="gold-button">
+            EXPLORE COLLECTION <ArrowRight size={17} />
+          </a>
+        </div>
+
+        <div className="hero-bottom">
+          <span>TIMELESS DESIGNS</span>
+          <span>BEAUTIFUL DETAILS</span>
+          <span>EVERYDAY ELEGANCE</span>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="benefits">
+        <div>✦ Beautiful Collections</div>
+        <div>✦ Styles For Every Occasion</div>
+        <div>✦ Easy WhatsApp Ordering</div>
+      </section>
+
+      {/* Collections */}
+      <section className="section collections" id="collections">
+        <div className="section-heading">
+          <span className="eyebrow">DISCOVER OUR WORLD</span>
+          <h2>Shop By Collection</h2>
+          <p>Find the perfect jewellery for your style.</p>
+        </div>
+
+        <div className="category-grid">
+          {[
+            {
+              name: "Necklaces",
+              image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700"
+            },
+            {
+              name: "Earrings",
+              image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700"
+            },
+            {
+              name: "Bangles",
+              image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
+            },
+            {
+              name: "Bridal",
+              image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
+            }
+          ].map((item) => (
+            <button
+              key={item.name}
+              className="category-card"
+              onClick={() => {
+                setCategory(item.name);
+                document.getElementById("shop")?.scrollIntoView({
+                  behavior: "smooth"
+                });
+              }}
+            >
+              <img src={item.image} alt={item.name} loading="lazy" />
+              <span className="category-overlay">
+                <strong>{item.name}</strong>
+                <span>EXPLORE COLLECTION →</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Shop */}
+      <section className="section shop" id="shop">
+        <div className="section-heading">
+          <span className="eyebrow">CURATED WITH LOVE</span>
+          <h2>Our Jewellery Collection</h2>
+          <p>Explore our beautiful selection of designs.</p>
+        </div>
+
+        <div className="shop-tools">
+          <div className="filters">
+            {categories.map((item) => (
+              <button
+                key={item}
+                className={`filter-button ${
+                  category === item ? "active" : ""
+                }`}
+                onClick={() => setCategory(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <label className="search-box">
+            <Search size={18} />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search jewellery..."
+              aria-label="Search products"
+            />
+            {search && (
+              <button onClick={() => setSearch("")} aria-label="Clear search">
+                <X size={16} />
+              </button>
+            )}
+          </label>
+        </div>
+
+        <div className="result-count">
+          Showing {filteredProducts.length} products
+        </div>
+
+        <div className="product-grid">
+          {filteredProducts.map((product) => (
+            <article className="product-card" key={product.id}>
+              <div className="product-image-wrap">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  className="product-image"
+                />
+
+                <span className="product-tag">{product.tag}</span>
+
+                <button
+                  className={`favorite-button ${
+                    favorites.includes(product.id) ? "favorited" : ""
+                  }`}
+                  onClick={() => toggleFavorite(product.id)}
+                  aria-label="Add to favourites"
+                >
+                  <Heart
+                    size={18}
+                    fill={favorites.includes(product.id) ? "currentColor" : "none"}
+                  />
+                </button>
+
+                <button
+                  className="quick-view"
+                  onClick={() => setSelected(product)}
+                >
+                  QUICK VIEW
+                </button>
+              </div>
+
+              <div className="product-info">
+                <span className="product-category">
+                  {product.category}
+                </span>
+
+                <h3>{product.name}</h3>
+
+                <div className="product-bottom">
+                  <strong>{money(product.price)}</strong>
+
+                  <button
+                    className="order-button"
+                    onClick={() => orderProduct(product)}
+                  >
+                    <MessageCircle size={16} />
+                    ORDER
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {filteredProducts.length === 0 && (
+          <div className="empty-state">
+            <Search size={36} />
+            <h3>No jewellery found</h3>
+            <p>Try another search or category.</p>
+            <button
+              className="gold-button"
+              onClick={() => {
+                setSearch("");
+                setCategory("All");
+              }}
+            >
+              VIEW ALL PRODUCTS
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Promotional banner */}
+      <section className="promo">
+        <img
+          src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=1500"
+          alt="Jewellery styling"
+          loading="lazy"
+        />
+        <div className="promo-overlay" />
+        <div className="promo-content">
+          <span className="eyebrow light">CELEBRATE EVERY MOMENT</span>
+          <h2>Beauty That Speaks For You</h2>
+          <p>Discover designs that complete your special moments.</p>
+          <a href="#shop" className="gold-button">
+            SHOP COLLECTION <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
+
+      {/* About */}
+      <section className="section about" id="about">
+        <div className="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900"
+            alt="Jewellery detail"
+            loading="lazy"
+          />
+        </div>
+
+        <div className="about-content">
+          <span className="eyebrow">OUR STORY</span>
+          <h2>A Little Sparkle. A Lot Of Elegance.</h2>
+          <p>
+            Welcome to Tamil Coverings, your destination for
+            beautiful artificial and imitation jewellery.
+            Explore thoughtfully selected styles for everyday
+            wear, celebrations and special occasions.
+          </p>
+          <a href="#shop" className="text-link">
+            DISCOVER OUR COLLECTION <ArrowRight size={16} />
+          </a>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="contact-section" id="contact">
+        <span className="eyebrow light">WE WOULD LOVE TO HEAR FROM YOU</span>
+        <h2>Let's Find Your Perfect Style</h2>
+        <p>Have questions about a jewellery design? Contact us on WhatsApp.</p>
+
+        <button
+          className="contact-whatsapp"
+          onClick={() => {
+            if (!WHATSAPP_NUMBER) {
+              alert("Please add your WhatsApp business number in App.jsx.");
+              return;
+            }
+
+            window.open(
+              `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                "Hello Tamil Coverings! I would like to know more about your jewellery collection."
+              )}`,
+              "_blank",
+              "noopener,noreferrer"
+            );
+          }}
+        >
+          <MessageCircle size={19} />
+          CHAT WITH US
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <a href="#home" className="footer-brand">TAMIL COVERINGS</a>
+        <p className="footer-tagline">ELEGANCE IN EVERY DETAIL</p>
+
+        <div className="footer-links">
+          <a href="#home">Home</a>
+          <a href="#collections">Collections</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Tamil Coverings. All rights reserved.</span>
+          <span>Made with elegance ✦</span>
+        </div>
+      </footer>
+
+      {/* Product quick view */}
+      {selected && (
+        <div className="modal-backdrop" onClick={() => setSelected(null)}>
+          <div
+            className="product-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={() => setSelected(null)}
+              aria-label="Close product details"
+            >
+              <X />
+            </button>
+
+            <img src={selected.image} alt={selected.name} />
+
+            <div className="modal-info">
+              <span className="eyebrow">{selected.category}</span>
+              <h2>{selected.name}</h2>
+              <strong className="modal-price">{money(selected.price)}</strong>
+              <p>{selected.description}</p>
+
+              <button
+                className="gold-button"
+                onClick={() => orderProduct(selected)}
+              >
+                <MessageCircle size={18} />
+                ORDER ON WHATSAPP
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating WhatsApp */}
+      <button
+        className="floating-whatsapp"
+        aria-label="WhatsApp contact"
+        onClick={() => {
+          if (!WHATSAPP_NUMBER) {
+            alert("Please add your WhatsApp business number in App.jsx.");
+          } else {
+            window.open(
+              `https://wa.me/${WHATSAPP_NUMBER}`,
+              "_blank",
+              "noopener,noreferrer"
+            );
+          }
+        }}
+      >
+        <MessageCircle size={25} />
+      </button>
+    </div>
+  );
+}
+
+export default App;
