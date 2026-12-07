@@ -56,7 +56,7 @@ function App() {
       `Product: ${product.name}`,
       `Category: ${product.category}`,
       `Price: ${money(product.price)}`,
-      `Product ID: TC${String(product.id).padStart(3, "0")}`,
+      `Product ID: HC${String(product.id).padStart(3, "0")}`,
       "",
       "Please share more details."
     ].join("\n");
