@@ -5,6 +5,8 @@ import {
 } from "lucide-react";
 
 import { products, categories } from "./products";
+import logo from "./assets/logo.png";
+import logoFooter from "./assets/logo-footer.png";
 import "./App.css";
 
 // Add your real WhatsApp number with country code.
@@ -94,11 +96,8 @@ function App() {
             {mobileMenu ? <X /> : <Menu />}
           </button>
 
-          <a href="#home" className="brand">
-            <span className="brand-name">HOUSE OF COVERINGS</span>
-            <span className="brand-tagline">
-              ELEGANCE IN EVERY DETAIL
-            </span>
+          <a href="#home" className="brand" aria-label="House of Coverings home">
+            <img src={logo} alt="House of Coverings" className="brand-logo" />
           </a>
 
           <nav className={`navigation ${mobileMenu ? "open" : ""}`}>
@@ -399,7 +398,9 @@ function App() {
 
       {/* Footer */}
       <footer className="footer">
-        <a href="#home" className="footer-brand">HOUSE OF COVERINGS</a>
+        <a href="#home" className="footer-brand" aria-label="House of Coverings home">
+          <img src={logoFooter} alt="House of Coverings" className="footer-logo" />
+        </a>
         <p className="footer-tagline">ELEGANCE IN EVERY DETAIL</p>
 
         <div className="footer-links">
