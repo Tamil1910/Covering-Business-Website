@@ -48,7 +48,7 @@ function App() {
     }
 
     const message = [
-      "Hello Tamil Coverings!",
+      "Hello House of Coverings!",
       "",
       "I am interested in this jewellery:",
       `Product: ${product.name}`,
@@ -79,7 +79,7 @@ function App() {
 
       {/* Announcement */}
       <div className="announcement">
-        ✨ DISCOVER YOUR PERFECT STYLE AT TAMIL COVERINGS ✨
+        ✨ DISCOVER YOUR PERFECT STYLE AT HOUSE OF COVERINGS ✨
       </div>
 
       {/* Header */}
@@ -95,7 +95,7 @@ function App() {
           </button>
 
           <a href="#home" className="brand">
-            <span className="brand-name">TAMIL COVERINGS</span>
+            <span className="brand-name">HOUSE OF COVERINGS</span>
             <span className="brand-tagline">
               ELEGANCE IN EVERY DETAIL
             </span>
@@ -358,7 +358,7 @@ function App() {
           <span className="eyebrow">OUR STORY</span>
           <h2>A Little Sparkle. A Lot Of Elegance.</h2>
           <p>
-            Welcome to Tamil Coverings, your destination for
+            Welcome to House of Coverings, your destination for
             beautiful artificial and imitation jewellery.
             Explore thoughtfully selected styles for everyday
             wear, celebrations and special occasions.
@@ -385,7 +385,7 @@ function App() {
 
             window.open(
               `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                "Hello Tamil Coverings! I would like to know more about your jewellery collection."
+                "Hello House of Coverings! I would like to know more about your jewellery collection."
               )}`,
               "_blank",
               "noopener,noreferrer"
@@ -399,7 +399,7 @@ function App() {
 
       {/* Footer */}
       <footer className="footer">
-        <a href="#home" className="footer-brand">TAMIL COVERINGS</a>
+        <a href="#home" className="footer-brand">HOUSE OF COVERINGS</a>
         <p className="footer-tagline">ELEGANCE IN EVERY DETAIL</p>
 
         <div className="footer-links">
@@ -411,7 +411,7 @@ function App() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Tamil Coverings. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} House of Coverings. All rights reserved.</span>
           <span>Made with elegance ✦</span>
         </div>
       </footer>
