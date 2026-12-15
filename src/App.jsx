@@ -6,12 +6,36 @@ import {
 
 import { products, categories } from "./products";
 import logo from "./assets/logo.png";
-import logoFooter from "./assets/logo-footer.png";
 import "./App.css";
 
 // Add your real WhatsApp number with country code.
 // Example format: 919876543210
-const WHATSAPP_NUMBER = "9344089944";
+const WHATSAPP_NUMBER = "919344089944";
+
+// Add your Instagram username (without the @). Example: thehouseofcoverings
+// Instagram links stay hidden until this is filled in.
+const INSTAGRAM_HANDLE = "thehouseofcoverings";
+const INSTAGRAM_URL = INSTAGRAM_HANDLE
+  ? `https://www.instagram.com/${INSTAGRAM_HANDLE}/`
+  : "";
+
+const InstagramIcon = ({ size = 19 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="2" y="2" width="20" height="20" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
 
 const money = (price) =>
   new Intl.NumberFormat("en-IN", {
@@ -50,7 +74,7 @@ function App() {
     }
 
     const message = [
-      "Hello House of Coverings!",
+      "Hello The House Of Coverings!",
       "",
       "I am interested in this jewellery:",
       `Product: ${product.name}`,
@@ -81,7 +105,7 @@ function App() {
 
       {/* Announcement */}
       <div className="announcement">
-        ✨ DISCOVER YOUR PERFECT STYLE AT HOUSE OF COVERINGS ✨
+        ✨ DISCOVER YOUR PERFECT STYLE AT THE HOUSE OF COVERINGS ✨
       </div>
 
       {/* Header */}
@@ -96,8 +120,8 @@ function App() {
             {mobileMenu ? <X /> : <Menu />}
           </button>
 
-          <a href="#home" className="brand" aria-label="House of Coverings home">
-            <img src={logo} alt="House of Coverings" className="brand-logo" />
+          <a href="#home" className="brand" aria-label="The House Of Coverings home">
+            <img src={logo} alt="The House Of Coverings" className="brand-logo" />
           </a>
 
           <nav className={`navigation ${mobileMenu ? "open" : ""}`}>
@@ -357,7 +381,7 @@ function App() {
           <span className="eyebrow">OUR STORY</span>
           <h2>A Little Sparkle. A Lot Of Elegance.</h2>
           <p>
-            Welcome to House of Coverings, your destination for
+            Welcome to The House Of Coverings, your destination for
             beautiful artificial and imitation jewellery.
             Explore thoughtfully selected styles for everyday
             wear, celebrations and special occasions.
@@ -372,8 +396,12 @@ function App() {
       <section className="contact-section" id="contact">
         <span className="eyebrow light">WE WOULD LOVE TO HEAR FROM YOU</span>
         <h2>Let's Find Your Perfect Style</h2>
-        <p>Have questions about a jewellery design? Contact us on WhatsApp.</p>
+        <p>
+          Have questions about a jewellery design? Contact us on WhatsApp
+          {INSTAGRAM_URL ? " or follow our latest designs on Instagram." : "."}
+        </p>
 
+        <div className="contact-actions">
         <button
           className="contact-whatsapp"
           onClick={() => {
@@ -384,7 +412,7 @@ function App() {
 
             window.open(
               `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                "Hello House of Coverings! I would like to know more about your jewellery collection."
+                "Hello The House Of Coverings! I would like to know more about your jewellery collection."
               )}`,
               "_blank",
               "noopener,noreferrer"
@@ -394,14 +422,40 @@ function App() {
           <MessageCircle size={19} />
           CHAT WITH US
         </button>
+
+        {INSTAGRAM_URL && (
+          <a
+            className="contact-instagram"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <InstagramIcon />
+            FOLLOW US ON INSTAGRAM
+          </a>
+        )}
+        </div>
       </section>
 
       {/* Footer */}
       <footer className="footer">
-        <a href="#home" className="footer-brand" aria-label="House of Coverings home">
-          <img src={logoFooter} alt="House of Coverings" className="footer-logo" />
+        <a href="#home" className="footer-brand" aria-label="The House Of Coverings home">
+          <img src={logo} alt="The House Of Coverings" className="footer-logo" />
         </a>
         <p className="footer-tagline">ELEGANCE IN EVERY DETAIL</p>
+
+        {INSTAGRAM_URL && (
+          <a
+            className="footer-social"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The House Of Coverings on Instagram"
+          >
+            <InstagramIcon size={18} />
+            @{INSTAGRAM_HANDLE}
+          </a>
+        )}
 
         <div className="footer-links">
           <a href="#home">Home</a>
@@ -412,7 +466,7 @@ function App() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} House of Coverings. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} The House Of Coverings. All rights reserved.</span>
           <span>Made with elegance ✦</span>
         </div>
       </footer>

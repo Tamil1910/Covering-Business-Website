@@ -94,13 +94,13 @@ img {
 
 .brand-logo {
   display: block;
-  height: 96px;
+  height: 102px;
   width: auto;
 }
 
 .footer-logo {
   display: block;
-  height: 120px;
+  height: 150px;
   width: auto;
   margin: 0 auto;
 }
@@ -624,18 +624,51 @@ img {
   line-height: 1.8;
 }
 
-.contact-whatsapp {
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.contact-whatsapp,
+.contact-instagram {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 22px;
   padding: 15px 25px;
   border: 1px solid #c49a50;
   background: #c49a50;
   color: white;
   font-size: 14px;
   letter-spacing: 1px;
+}
+
+.contact-instagram {
+  background: transparent;
+  color: #d6b779;
+  transition: background .2s, color .2s;
+}
+
+.contact-instagram:hover {
+  background: #c49a50;
+  color: white;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #d6b779;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.footer-social:hover {
+  color: white;
 }
 
 .footer {
@@ -808,11 +841,11 @@ img {
   }
 
   .brand-logo {
-    height: 68px;
+    height: 72px;
   }
 
   .footer-logo {
-    height: 96px;
+    height: 120px;
   }
 
   .mobile-menu {
