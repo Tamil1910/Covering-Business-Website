@@ -195,19 +195,15 @@ function App() {
         <div className="category-grid">
           {[
             {
-              name: "Necklaces",
-              image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700"
-            },
-            {
-              name: "Earrings",
-              image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700"
-            },
-            {
-              name: "Bangles",
+              name: "Chains",
               image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
             },
             {
-              name: "Bridal",
+              name: "Bangles",
+              image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"
+            },
+            {
+              name: "Earrings",
               image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
             }
           ].map((item) => (
