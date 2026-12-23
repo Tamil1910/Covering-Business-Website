@@ -1,11 +1,14 @@
 import React, { useMemo, useState } from "react";
 import {
   Search, Menu, X, MessageCircle, ArrowRight,
-  Heart, ChevronDown
+  Heart, ChevronLeft, ChevronRight
 } from "lucide-react";
 
 import { products, categories } from "./products";
 import logo from "./assets/logo.png";
+import jhumkaVelvet from "./assets/products/jhumka-velvet.jpg";
+import linkChainBust from "./assets/products/link-chain-bust.jpg";
+import flowerBanglesCream from "./assets/products/flower-bangles-cream.jpg";
 import "./App.css";
 
 // Add your real WhatsApp number with country code.
@@ -49,6 +52,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [selected, setSelected] = useState(null);
+  const [activeImage, setActiveImage] = useState(0);
   const [favorites, setFavorites] = useState([]);
 
   const filteredProducts = useMemo(() => {
@@ -196,15 +200,15 @@ function App() {
           {[
             {
               name: "Chains",
-              image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
+              image: linkChainBust
             },
             {
               name: "Bangles",
-              image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"
+              image: flowerBanglesCream
             },
             {
               name: "Earrings",
-              image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
+              image: jhumkaVelvet
             }
           ].map((item) => (
             <button
@@ -298,7 +302,10 @@ function App() {
 
                 <button
                   className="quick-view"
-                  onClick={() => setSelected(product)}
+                  onClick={() => {
+                    setSelected(product);
+                    setActiveImage(0);
+                  }}
                 >
                   QUICK VIEW
                 </button>
@@ -482,7 +489,58 @@ function App() {
               <X />
             </button>
 
-            <img src={selected.image} alt={selected.name} />
+            <div className="modal-gallery">
+              <div className="modal-main">
+                <img
+                  className="modal-main-image"
+                  src={(selected.images ?? [selected.image])[activeImage] ?? selected.image}
+                  alt={selected.name}
+                />
+
+                {selected.images?.length > 1 && (
+                  <>
+                    <button
+                      className="gallery-arrow prev"
+                      onClick={() =>
+                        setActiveImage(
+                          (activeImage - 1 + selected.images.length) % selected.images.length
+                        )
+                      }
+                      aria-label="Previous photo"
+                    >
+                      <ChevronLeft size={22} />
+                    </button>
+                    <button
+                      className="gallery-arrow next"
+                      onClick={() =>
+                        setActiveImage((activeImage + 1) % selected.images.length)
+                      }
+                      aria-label="Next photo"
+                    >
+                      <ChevronRight size={22} />
+                    </button>
+                    <span className="gallery-count">
+                      {activeImage + 1} / {selected.images.length}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              {selected.images?.length > 1 && (
+                <div className="modal-thumbs">
+                  {selected.images.map((src, index) => (
+                    <button
+                      key={src}
+                      className={`modal-thumb ${index === activeImage ? "active" : ""}`}
+                      onClick={() => setActiveImage(index)}
+                      aria-label={`Show photo ${index + 1} of ${selected.images.length}`}
+                    >
+                      <img src={src} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <div className="modal-info">
               <span className="eyebrow">{selected.category}</span>

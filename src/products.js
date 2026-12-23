@@ -1,57 +1,73 @@
+import jhumkaFlatlay from "./assets/products/jhumka-flatlay.jpg";
+import jhumkaSatin from "./assets/products/jhumka-satin.jpg";
+import jhumkaVelvet from "./assets/products/jhumka-velvet.jpg";
+import flowerJhumkaSatin from "./assets/products/flower-jhumka-satin.jpg";
+import flowerJhumkaBowl from "./assets/products/flower-jhumka-bowl.jpg";
+import flowerJhumkaSlate from "./assets/products/flower-jhumka-slate.jpg";
+import linkChainFlatlay from "./assets/products/link-chain-flatlay.jpg";
+import linkChainBust from "./assets/products/link-chain-bust.jpg";
+import linkChainWorn from "./assets/products/link-chain-worn.jpg";
+import barChainCreamBust from "./assets/products/bar-chain-cream-bust.jpg";
+import barChainVelvet from "./assets/products/bar-chain-velvet.jpg";
+import barChainSlate from "./assets/products/bar-chain-slate.jpg";
+import barChainGreyBust from "./assets/products/bar-chain-grey-bust.jpg";
+import flowerBanglesCream from "./assets/products/flower-bangles-cream.jpg";
+import flowerBanglesBrass from "./assets/products/flower-bangles-brass.jpg";
+import flowerBanglesVelvet from "./assets/products/flower-bangles-velvet.jpg";
+import flowerBanglesWorn from "./assets/products/flower-bangles-worn.jpg";
+
+// Each product needs an `image` (shown on the product card).
+// Add an `images` list to show extra photos in the quick view.
 export const products = [
   {
     id: 2,
     name: "Traditional Jhumka",
     category: "Earrings",
-    price: 599,
+    price: 459,
     tag: "Popular",
-    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800",
-    description: "Beautiful traditional earrings to complement ethnic outfits."
+    image: jhumkaFlatlay,
+    images: [jhumkaFlatlay, jhumkaSatin, jhumkaVelvet],
+    description: "Gold-finish temple jhumkas with a ruby-red stone and delicate bead drops. Perfect with sarees and ethnic outfits."
   },
   {
-    id: 3,
-    name: "Designer Bangles",
-    category: "Bangles",
-    price: 899,
-    tag: "New",
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800",
-    description: "Stylish stone-studded bangle with a rose-gold finish."
-  },
-  {
-    id: 6,
-    name: "Classic Pendant Chain",
-    category: "Chains",
-    price: 749,
-    tag: "Popular",
-    image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800",
-    description: "A delicate gold-tone chain with a pendant, for everyday elegance."
-  },
-  {
-    id: 8,
-    name: "Twisted Gold Hoops",
+    id: 13,
+    name: "Flower Stud Jhumka",
     category: "Earrings",
-    price: 499,
+    price: 399,
     tag: "New",
-    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800",
-    description: "Twisted gold-tone hoop earrings for a bold, graceful look."
+    image: flowerJhumkaSatin,
+    images: [flowerJhumkaSatin, flowerJhumkaBowl, flowerJhumkaSlate],
+    description: "Gold-finish jhumkas with a flower stud, a ruby-red centre stone and a beaded bell with a single gold drop. Light and easy to wear all day."
   },
   {
-    id: 9,
-    name: "Crystal Stone Bracelet",
-    category: "Bangles",
-    price: 699,
-    tag: "Popular",
-    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800",
-    description: "A sparkling silver-tone bracelet set with crystal stones."
-  },
-  {
-    id: 12,
-    name: "Designer Chain",
+    id: 14,
+    name: "Textured Link Chain",
     category: "Chains",
-    price: 999,
+    price: 249,
     tag: "New",
-    image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800",
-    description: "A contemporary chain that pairs beautifully with any outfit."
+    image: linkChainWorn,
+    images: [linkChainWorn, linkChainFlatlay, linkChainBust],
+    description: "A gold-finish chain of textured oval links with an S-hook clasp. Simple enough for every day and lovely with silk sarees."
+  },
+  {
+    id: 15,
+    name: "Delicate Bar Chain",
+    category: "Chains",
+    price: 249,
+    tag: "New",
+    image: barChainCreamBust,
+    images: [barChainCreamBust, barChainVelvet, barChainSlate, barChainGreyBust],
+    description: "A fine gold-finish chain with small polished bar beads and an S-hook clasp. Minimal, lightweight and perfect for daily wear."
+  },
+  {
+    id: 16,
+    name: "Flower Bead Bangles (Set of 2)",
+    category: "Bangles",
+    price: 399,
+    tag: "New",
+    image: flowerBanglesCream,
+    images: [flowerBanglesCream, flowerBanglesBrass, flowerBanglesVelvet, flowerBanglesWorn],
+    description: "A pair of gold-finish bangles with a flower motif, leaf-cut detailing and rows of tiny beads. Beautiful with sarees and festive wear."
   }
 ];
 
